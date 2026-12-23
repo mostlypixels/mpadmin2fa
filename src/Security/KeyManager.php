@@ -19,20 +19,6 @@ final class KeyManager
     ) {
     }
 
-    public function initialize(): void
-    {
-        if (null !== $this->repository->activeKey()) {
-            return;
-        }
-
-        $cookieKey = $this->cookieKeys->current();
-        $protected = KeyProtectedByPassword::createRandomPasswordProtectedKey($cookieKey);
-        $this->repository->createInitialKey(
-            $protected->saveToAsciiSafeString(),
-            $this->cookieKeys->fingerprint($cookieKey)
-        );
-    }
-
     public function encrypt(string $plaintext): array
     {
         $row = $this->requireActiveRow();
