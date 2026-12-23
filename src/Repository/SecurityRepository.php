@@ -40,18 +40,6 @@ final class SecurityRepository
         return $row ?: null;
     }
 
-    public function createInitialKey(string $protectedKey, string $fingerprint): void
-    {
-        $this->connection->insert($this->tableName('keyring'), [
-            'version' => 1,
-            'protected_key' => $protectedKey,
-            'cookie_key_fingerprint' => $fingerprint,
-            'active' => 1,
-            'date_add' => $this->now(),
-            'date_upd' => $this->now(),
-        ]);
-    }
-
     public function stageRewrappedKey(int $version, string $protectedKey, string $fingerprint): void
     {
         $this->connection->update($this->tableName('keyring'), [

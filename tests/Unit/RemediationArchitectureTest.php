@@ -49,4 +49,17 @@ final class RemediationArchitectureTest extends TestCase
             $module
         );
     }
+
+    public function testOnlySchemaInstallerSeedsInitialKeyringRow(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $keyManager = (string) file_get_contents($root . '/src/Security/KeyManager.php');
+        $repository = (string) file_get_contents($root . '/src/Repository/SecurityRepository.php');
+        $installer = (string) file_get_contents($root . '/src/Install/SchemaInstaller.php');
+
+        self::assertStringContainsString("insert('mp2fa_keyring'", $installer);
+        self::assertStringNotContainsString('function initialize(', $keyManager);
+        self::assertStringNotContainsString('function createInitialKey(', $repository);
+        self::assertStringNotContainsString("->insert(\$this->tableName('keyring')", $repository);
+    }
 }
